@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: transparent;
+    overflow: hidden;
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+.status-container {
+    position: absolute;
+    bottom: 40px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.status-row {
+   width: 230px;
+    height: 29px;
+    background: rgba(62, 91, 77, 0.9);
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.health-widget {
+    border-color: #ffffff;
+}
+
+.armor-widget {
+    border-color: #ffffff;
+    display: none;
+}
+
+.food-widget {
+    border-color: #ffffff;
+} 
+
+.water-widget {
+    border-color: #ffffff;
+}
+
+.stress-widget {
+    border-color: #ffffff;
+}
+
+.analog-light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.stat-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    top: -4.5px;
+    left: -5px;
+}
+
+.stat-label i {
+    color: inherit;
+}
+
+.stat-bar {
+    flex: 0 0 auto;
+    width: 195px;
+    height: 12px;   
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 3px;
+    overflow: visible;
+    box-shadow: none;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: -20.5px;
+    margin-left: 20px;
+}
+
+.stat-fill {
+    height: 12px;
+    width: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease-out;
+    background: #ffffff;
+    border: none;
+}
+
+.color-health {
+    background: #ffffff;
+}
+
+.color-food {
+    background: #ffffff;
+}
+
+.color-water {
+    background: #ffffff;
+}
+
+.color-armor {
+    background: #ffffff;
+}
+
+.color-stress {
+    background: #ffffff;
+}
+
+.hud-container {
+    font-family: 'Open Sans', sans-serif;
+}
+
+.hud-container {
+    position: absolute;
+    bottom: 40px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@keyframes hud-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-widget {
+    width: 230px;
+    height: 29px;
+    background: rgba(62, 91, 77, 0.9);
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.status-widget:hover {
+    transform: scale(1.03);
+}
+
+.health-widget {
+    border-color: #ffffff;
+}
+
+.food-widget {
+    border-color: #ffffff;
+}
+
+.water-widget {
+    border-color: #ffffff;
+}
+
+.stress-widget {
+    border-color: #ffffff;
+}
+
+.widget-header {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgb(255, 255, 255);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.stat-item i {
+    font-size: 14px;
+    width: 14px;
+    text-align: center;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.stat-bar {
+    flex: 1;
+    height: 12px;   
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 3px;
+    overflow: visible;
+    box-shadow: none;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.stat-fill {
+    height: 7px;
+    width: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease-out;
+    background: #ffffff;
+    border: none;
+}
+
+.health .stat-fill {
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.food .stat-fill {
+    background: #ffffff;
+    box-shadow: none;
+}  
+
+.vehicle-hud {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    text-align: center;
+}
+
+.tape-wrapper {
+    position: relative;
+    width: 550px; 
+    margin: 0 auto; 
+    height: 100px;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.tape-container {
+    display: flex;
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+    gap: 5px; 
+    transition: transform 0.15s ease-out;
+}
+
+.tape-number {
+    font-size: 38px; 
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 700;
+    width: 70px; 
+    text-align: center;
+    position: relative;
+    text-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+
+.tape-number::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 12px;
+    background: white;
+}
+
+.tape-number::before {
+    content: '-';
+    position: absolute;
+    bottom: -16px; 
+    left: 70px; 
+    width: 10px; 
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 10px;
+}
+
+.red-line {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 110px;
+    background-color: #ff3f34;
+    box-shadow: 0 0 15px #ff3f34;
+    z-index: 10;
+}
+
+.red-line::before {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #ff6600, transparent);
+    box-shadow: 0 0 12px #ff6600;
+}
+
+.info-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 5px;
+    position: relative;
+    z-index: 20;
+}
+
+.label-text {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.fuel-box { 
+    width: 120px; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.fuel-labels { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 9px; 
+    color: white; 
+    opacity: 0.8;
+    padding: 0 8px;
+}
+.fuel-bar-bg { 
+    width: 100%; 
+    height: 18px; 
+    background: rgba(180,170,160,0.5);
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+.fuel-bar-fill { height: 100%; background: rgba(210,210,210,0.9); width: 50%; border-radius: 2px; transition: width 0.5s, background-color 0.3s; }
+
+.gear-box {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+}
+#gear-text {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.icons-box { display: flex; gap: 15px; }
+.icons-box i { font-size: 22px; color: rgba(255,255,255,0.3); transition: color 0.3s; }
+
+.icon-alert { 
+    color: #ff6b7a !important; 
+}
+
+.odometer-box { text-align: center; }
+#odometer-text { font-size: 20px; color: white; font-weight: 400; }
+
+@keyframes blink { 
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+@keyframes veh-hud-enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes veh-hud-exit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+#veh-hud.show {
+    animation: veh-hud-enter 0.4s ease-out;
+}
+
+#veh-hud.hide {
+    animation: veh-hud-exit 0.4s ease-out forwards;
+}

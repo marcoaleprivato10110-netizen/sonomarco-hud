@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="status-container">
+        
+        <div class="status-widget health-widget">
+            <div class="analog-light health-light">
+                <div class="stat-label"><i class="fa-solid fa-heart-pulse"></i></div>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill color-health" id="health-bar"></div>
+            </div>
+        </div>
+
+        <div class="status-widget food-widget">
+            <div class="analog-light food-light">
+                <div class="stat-label"><i class="fa-solid fa-utensils"></i></div>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill color-food" id="food-bar"></div>
+            </div>
+        </div>
+
+        <div class="status-widget water-widget">
+            <div class="analog-light water-light">
+                <div class="stat-label"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill color-water" id="water-bar"></div>
+            </div>
+        </div>
+
+        <div class="status-widget armor-widget">
+            <div class="analog-light armor-light">
+                <div class="stat-label"><i class="fa-solid fa-shield-halved"></i></div>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill color-armor" id="armor-bar"></div>
+            </div>
+        </div>
+
+        <div class="status-widget stress-widget">
+            <div class="analog-light stress-light">
+                <div class="stat-label"><i class="fa-solid fa-brain"></i></div>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill color-stress" id="stress-bar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="vehicle-hud" id="veh-hud" style="display: none;">
+        
+        <div class="tape-wrapper">
+            <div class="tape-container" id="tape-container">
+            </div>
+        </div>
+
+        <div class="red-line"></div>
+
+        <div class="info-row">
+            
+            <div class="fuel-box">
+                <div class="fuel-labels"><span>E</span><span>F</span></div>
+                <div class="fuel-bar-bg"><div class="fuel-bar-fill" id="fuel-bar"></div></div>
+                <div class="label-text">GASOLINE</div>
+            </div>
+
+            <div class="gear-box">
+                <span id="gear-text">N</span>
+            </div>
+
+            <div class="icons-box">
+                <i class="fa-solid fa-oil-can" id="icon-oil"></i>
+                <i class="fa-solid fa-car-battery" id="icon-battery"></i>
+                <i class="fa-solid fa-hand" id="icon-brakes"></i>
+                <i class="fa-solid fa-engine" id="icon-engine"></i>
+            </div>
+
+            <div class="odometer-box">
+                <span id="odometer-text">0.0 km</span>
+                <div class="label-text">ODOMETER</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
